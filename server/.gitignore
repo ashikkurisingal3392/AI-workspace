@@ -16,3 +16,7 @@ build/
 
 # Logs
 *.log
+
+
+#uploads
+server/uploads/

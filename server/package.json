@@ -13,6 +13,8 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "mongoose": "^9.13.2",
-    "ollama": "^0.6.4"
+    "ollama": "^0.6.4",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.21.0"
   }
 }

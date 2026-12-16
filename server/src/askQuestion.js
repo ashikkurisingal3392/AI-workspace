@@ -10,16 +10,16 @@ async function askQuestion(question) {
   // Step 1: Retrieve relevant document chunks
   const retrievedChunks = await searchChunks(question);
 
-  // console.log("\nRetrived Documnets :");
+  console.log("\nRetrived Documnets :");
 
-  // retrievedChunks.forEach((chunk,index)=>{
+  retrievedChunks.forEach((chunk,index)=>{
 
-  //   console.log(`Result ${index+1}`);
-  //     console.log(`Text: ${chunk.text}`);
-  //      console.log(`Score: ${chunk.score}`);
+    console.log(`Result ${index+1}`);
+      console.log(`Text: ${chunk.text}`);
+       console.log(`Score: ${chunk.score}`);
 
 
-  // })
+  })
 
 
   if (retrievedChunks.length === 0) {
@@ -30,7 +30,7 @@ async function askQuestion(question) {
 
 
   // Temporary threshold for our experiment
-  const MIN_SCORE = .80
+  const MIN_SCORE = .78
 
 
   // Keep only sufficiently relevant chunks
@@ -60,7 +60,7 @@ async function main() {
   try {
     await connectionDB();
 
-    const question = "What is a JavaScript closure?";
+    const question = "What does the PDF explain about JavaScript Promises?";
 
     console.log("Question:", question);
 

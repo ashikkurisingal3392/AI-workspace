@@ -6,7 +6,7 @@ import { connectionDB } from "./db.js";
 
 
 
-export async function searchChunks(question){
+export async function searchChunks(question,documentIds){
     
     // Generate embedding for the user's question
     const  queryVector = await createEmbedding(question)
@@ -23,7 +23,12 @@ export async function searchChunks(question){
             path:"embedding",
             queryVector:queryVector,
             numCandidates:20,
-            limit:3
+            limit:3,
+            filter:{
+                documentId:{
+                    $in:documentIds
+                }
+            }
         }
     },
     {

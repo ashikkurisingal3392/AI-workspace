@@ -22,19 +22,19 @@ export function splitSentences(text) {
     return sentences.filter(sentence => sentence.length > 0)
 }
 
-const text = `
-JavaScript uses promises.
-A Promise represents the eventual completion or failure of an asynchronous operation.
-Async/await makes asynchronous code easier to understand.
-`;
-//console.log(splitSentences(text));
+// const text = `
+// JavaScript uses promises.
+// A Promise represents the eventual completion or failure of an asynchronous operation.
+// Async/await makes asynchronous code easier to understand.
+// `;
+// //console.log(splitSentences(text));
 
 
-const sentences = [
-    "JavaScript is useful.",
-    "This is an extremely long sentence that exceeds our maximum chunk size.",
-    "React is a JavaScript library."
-];
+// const sentences = [
+//     "JavaScript is useful.",
+//     "This is an extremely long sentence that exceeds our maximum chunk size.",
+//     "React is a JavaScript library."
+// ];
 
 export function chunkSentences(sentences, maxSize, overlapCount = 1) {
 
@@ -152,4 +152,4 @@ export function chunkSentences(sentences, maxSize, overlapCount = 1) {
 }
 
 
-console.log(chunkSentences(sentences, 30, 1));
+//console.log(chunkSentences(sentences, 30, 1));

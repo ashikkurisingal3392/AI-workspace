@@ -1,22 +1,25 @@
-import { chunkText } from "./chunkText.js";
 import { createEmbedding } from "./embedding.js";
 import documentChunk from "./models/DocumentChunk.js";
-
+import { chunkSentences, splitSentences } from "./sentenceChunk.js";
 
 
 export async function processDocument(
     text,
     documentId,
     size=500,
-    overlap=50
+    overlapCount=1
 ){
 
 
     //// Step 1: Split document text
 
-    const chunks =  chunkText(text,size,overlap)
+    // const chunks =  chunkText(text,size,overlap)
 
-    const documentToSave=[]
+    const sentences =splitSentences(text)
+
+    const chunks = chunkSentences(sentences,size,overlapCount)
+
+    const documentsToSave=[]
 
      // Step 2: Generate embeddings for each chunk
 
@@ -24,7 +27,7 @@ export async function processDocument(
 
         const embedding = await createEmbedding(chunks[i])
 
-        documentToSave.push({
+        documentsToSave.push({
             documentId, 
             chunkIndex:i,
             text:chunks[i],
@@ -41,7 +44,7 @@ export async function processDocument(
 
   // Step 4: Save all chunks in MongoDB
 
-  const savedChunks = await documentChunk.insertMany(documentToSave)
+  const savedChunks = await documentChunk.insertMany(documentsToSave)
     
   return {
     documentId,

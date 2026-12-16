@@ -21,7 +21,7 @@ async function main(){
              throw new Error("No readable text found in PDF");
 
         }
-        const result = await processDocument(extractedText,"javascript-pdf-001",100,20)
+        const result = await processDocument(extractedText,"javascript-pdf-001",150,1)
           
 
 

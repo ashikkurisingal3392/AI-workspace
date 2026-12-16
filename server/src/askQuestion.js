@@ -7,8 +7,11 @@ import { searchChunks } from "./searchChunks.js";
 import { generateAnswer } from "./generateAnswer.js";
 
 async function askQuestion(question) {
+
+  const documentId =  "dca10c91-5c6f-46fa-a782-4c6ef974b7db";
+
   // Step 1: Retrieve relevant document chunks
-  const retrievedChunks = await searchChunks(question);
+  const retrievedChunks = await searchChunks(question,documentId);
 
   console.log("\nRetrived Documnets :");
 
@@ -17,6 +20,7 @@ async function askQuestion(question) {
     console.log(`Result ${index+1}`);
       console.log(`Text: ${chunk.text}`);
        console.log(`Score: ${chunk.score}`);
+        console.log("Document ID:", chunk.documentId);
 
 
   })
@@ -60,7 +64,7 @@ async function main() {
   try {
     await connectionDB();
 
-    const question = "What does the PDF explain about JavaScript Promises?";
+    const question = "What is a JavaScript closure?";
 
     console.log("Question:", question);
 
